@@ -1,0 +1,2 @@
+Precision,Recall,mAP50,mAP50_95,Training_Time_sec,Test_Evaluation_Time_sec,Best_Model
+0.9324890220131286,0.9277563956274898,0.9503213288361803,0.8275115398902532,1098.7663414478302,5.250441312789917,/content/runs/tomato_yolo/train/weights/best.pt
