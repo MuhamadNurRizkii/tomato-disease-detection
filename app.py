@@ -19,6 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_MODEL_PATH = BASE_DIR / "model" / "best.pt"
 MODEL_PATH = Path(os.getenv("YOLO_MODEL_PATH", str(DEFAULT_MODEL_PATH)))
 METRICS_PATH = BASE_DIR / "model" / "summary_metrics.csv"
+EVALUATION_IMAGE_DIR = BASE_DIR / "assets" / "evaluasi"
 
 st.set_page_config(
     page_title="TomatoCare | Deteksi Penyakit Daun Tomat",
@@ -856,6 +857,93 @@ else:
             "Metrik evaluasi belum tersedia. Simpan hasil evaluasi test ke "
             "`model/summary_metrics.csv` untuk menampilkannya di halaman ini."
         )
+    
+    # ============================================================
+    # VISUALISASI HASIL TRAINING DAN EVALUASI
+    # ============================================================
+
+    st.markdown(
+        '<div class="section-heading" style="margin-top:32px">'
+        'Visualisasi Hasil Evaluasi Model</div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        "Berikut merupakan visualisasi hasil pelatihan dan evaluasi "
+        "model YOLO untuk mendeteksi penyakit daun tomat."
+    )
+
+    # 1. Confusion Matrix
+    st.markdown(
+        '<div class="section-heading" style="margin-top:24px">'
+        'Confusion Matrix</div>',
+        unsafe_allow_html=True,
+    )
+
+    col1, col2 = st.columns(2, gap="large")
+
+    with col1:
+        image_path = EVALUATION_IMAGE_DIR / "confusion_matrix.png"
+
+        if image_path.is_file():
+            st.image(
+                str(image_path),
+                caption="Confusion Matrix",
+                width="stretch",
+            )
+        else:
+            st.warning("Gambar Confusion Matrix tidak ditemukan.")
+
+    with col2:
+        image_path = EVALUATION_IMAGE_DIR / "confusion_matrix_normalized.png"
+
+        if image_path.is_file():
+            st.image(
+                str(image_path),
+                caption="Normalized Confusion Matrix",
+                width="stretch",
+            )
+        else:
+            st.warning("Gambar Normalized Confusion Matrix tidak ditemukan.")
+
+    # 2. Grafik Training
+    st.markdown(
+        '<div class="section-heading" style="margin-top:32px">'
+        'Grafik Pelatihan Model</div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        "Grafik berikut menunjukkan perubahan nilai loss "
+        "selama proses training dan perkembangan metrik validasi."
+    )
+
+    col3, col4 = st.columns(2, gap="large")
+
+    with col3:
+        image_path = EVALUATION_IMAGE_DIR / "training_loss_300dpi.png"
+
+        if image_path.is_file():
+            st.image(
+                str(image_path),
+                caption="YOLO Training Loss",
+                width="stretch",
+            )
+        else:
+            st.warning("Grafik Training Loss tidak ditemukan.")
+
+    with col4:
+        image_path = EVALUATION_IMAGE_DIR / "validation_metrics_300dpi.png"
+
+        if image_path.is_file():
+            st.image(
+                str(image_path),
+                caption="YOLO Validation Metrics",
+                width="stretch",
+            )
+        else:
+            st.warning("Grafik Validation Metrics tidak ditemukan.")
+
 
 
 # ============================================================
